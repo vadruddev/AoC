@@ -20,5 +20,5 @@ func main() {
 
 	ids := strings.Split(string(dat), "\n")
 
-	fmt.Println(dayfuncs.FindGizmoIds(ids))
+	fmt.Println(dayfuncs.FindThingamabobsIds(ids))
 }
