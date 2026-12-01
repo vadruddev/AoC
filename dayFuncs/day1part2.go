@@ -8,16 +8,12 @@ import (
 func FindThingamabobsIds(ids []string) int {
 	itemToCountMap := map[string]int{}
 	countToIdsMap := map[int]map[string]struct{}{}
-
-	// Create count bucket for all possible counts
-	for i := range ids {
-		countToIdsMap[i+1] = make(map[string]struct{})
-	}
+	countToIdsMap[1] = map[string]struct{}{}
+	maxCount := 1
 
 	for i, id := range ids {
 		// First id logic always the same
 		if i == 0 {
-			countToIdsMap[1][id] = struct{}{}
 			itemToCountMap[id] = 1
 			continue
 		}
@@ -25,6 +21,10 @@ func FindThingamabobsIds(ids []string) int {
 		if count, ok := itemToCountMap[id]; ok {
 			newCount := count + 1
 			itemToCountMap[id] = newCount
+			if newCount > maxCount {
+				maxCount = newCount
+				countToIdsMap[newCount] = map[string]struct{}{}
+			}
 			// add id to new count bucket
 			countToIdsMap[newCount][id] = struct{}{}
 			// remove id from the previous count bucket
