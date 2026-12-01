@@ -1,6 +1,11 @@
 package dayfuncs
 
-func FindThingamabobsIds(ids []string) map[string]struct{} {
+import (
+	"log"
+	"strconv"
+)
+
+func FindThingamabobsIds(ids []string) int {
 	itemToCountMap := map[string]int{}
 	countToIdsMap := map[int]map[string]struct{}{}
 
@@ -30,7 +35,7 @@ func FindThingamabobsIds(ids []string) map[string]struct{} {
 		}
 	}
 
-	leastIds := make(map[string]struct{})
+	leastIdsProduct := 1
 	addedIds := 0
 
 	for i := range ids {
@@ -40,13 +45,22 @@ func FindThingamabobsIds(ids []string) map[string]struct{} {
 		}
 
 		for id := range countIds {
-			leastIds[id] = struct{}{}
+			parsedId := parseInt(id)
+			leastIdsProduct *= parsedId
 			addedIds++
 			if addedIds == 3 {
-				return leastIds
+				return leastIdsProduct
 			}
 		}
 	}
 
-	return nil
+	return -1
+}
+
+func parseInt(str string) int {
+	val, err := strconv.Atoi(str)
+	if err != nil {
+		log.Panicf("Could not parse str %s as int. %v", str, err)
+	}
+	return val
 }
