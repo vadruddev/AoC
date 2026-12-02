@@ -6,15 +6,9 @@ import (
 	dayfuncs "github.com/vadruddev/AoC/dayFuncs"
 )
 
-func check(e error) {
-	if e != nil {
-		panic(e)
-	}
-}
-
 func BenchmarkFindThingamabobsIds(b *testing.B) {
 	b.StopTimer()
-	lines := readLines("./inputs/gizmoIds.txt")
+	lines := readChars("./inputs/robotProgram.txt")
 	b.StartTimer()
 
 	for b.Loop() {

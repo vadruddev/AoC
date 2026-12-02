@@ -10,14 +10,14 @@ import (
 )
 
 func main() {
-	fmt.Println(dayfuncs.FindGizmoIds(readLines("./inputs/gizmoIds.txt")))
+	fmt.Println(dayfuncs.CalculatePathDistance(readChars("./inputs/robotProgram.txt")))
 }
 
-func readLines(path string) []string {
+func readChars(path string) []rune {
 	bytes, err := os.ReadFile(path)
 	if err != nil {
 		log.Panicf("Failed to read file: %v", err)
 	}
 
-	return strings.Split(strings.TrimSpace(string(bytes)), "\n")
+	return []rune(strings.TrimSpace(string(bytes)))
 }
