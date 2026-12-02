@@ -16,12 +16,17 @@ func CalculateMaxDistance(program []rune) int {
 		waypointCounts[waypoint] += 1
 	}
 
+	remainingWaypoints := len(program)
 	for waypoint, count := range waypointCounts {
 		// substract 1 each time we move a step even if a step has 0 count
 		if waypoint != 'r' {
 			totalDistance--
 		}
 		totalDistance += count * 6
+		remainingWaypoints -= count
+		if remainingWaypoints < 1 {
+			break
+		}
 	}
 
 	return totalDistance
