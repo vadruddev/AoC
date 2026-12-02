@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	fmt.Println(dayfuncs.CalculatePathDistance(readChars("./inputs/robotProgram.txt")))
+	fmt.Println(dayfuncs.CalculateMaxDistance(readChars("./inputs/robotProgram.txt")))
 }
 
 func readChars(path string) []rune {
