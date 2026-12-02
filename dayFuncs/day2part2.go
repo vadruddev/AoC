@@ -10,24 +10,28 @@ func CalculateMaxDistance(program []rune) int {
 		'y': 0,
 		'o': 0,
 	}
+	minIndex := 6
 	totalDistance := 0
-
 	for _, waypoint := range program {
 		waypointCounts[waypoint] += 1
 	}
 
-	remainingWaypoints := len(program)
-	for waypoint, count := range waypointCounts {
-		// substract 1 each time we move a step even if a step has 0 count
-		if waypoint != 'r' {
-			totalDistance--
-		}
-		totalDistance += count * 6
-		remainingWaypoints -= count
-		if remainingWaypoints < 1 {
-			break
-		}
+	// red is 6 because its the highest first distance
+	charToIndex := map[rune]int{
+		'r': 6,
+		'o': 1,
+		'y': 2,
+		'g': 3,
+		'b': 4,
+		'v': 5,
 	}
 
-	return totalDistance
+	for waypoint, count := range waypointCounts {
+		if charToIndex[waypoint] < minIndex && count > 0 {
+			minIndex = charToIndex[waypoint]
+		}
+		totalDistance += count * 6
+	}
+
+	return totalDistance + minIndex - 6
 }
