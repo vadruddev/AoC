@@ -8,11 +8,10 @@ import (
 
 func BenchmarkTest(b *testing.B) {
 	b.StopTimer()
-	chars := readChars("./inputs/robotProgram.txt")
+	trees := readTreeMap("./inputs/robotProgram.txt")
 	b.StartTimer()
 
 	for b.Loop() {
-		dayfuncs.CalculateMaxDistance(chars)
+		dayfuncs.CountTreeSquares(trees)
 	}
-
 }
