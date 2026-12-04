@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	fmt.Println(dayfuncs.CalculateMaxDistance(readChars("./inputs/robotProgram.txt")))
+	fmt.Println(dayfuncs.CountTreeSquares(readTreeMap("./inputs/treesMap.txt")))
 }
 
 func readChars(path string) []rune {
@@ -20,4 +20,19 @@ func readChars(path string) []rune {
 	}
 
 	return []rune(strings.TrimSpace(string(bytes)))
+}
+
+func readTreeMap(path string) [][]rune {
+	bytes, err := os.ReadFile(path)
+	if err != nil {
+		log.Panicf("Failed to read file: %v", err)
+	}
+
+	treeLines := strings.Split(strings.TrimSpace((string(bytes))), "\n")
+
+	treeMap := make([][]rune, len(treeLines))
+	for i, treeLine := range treeLines {
+		treeMap[i] = []rune(treeLine)
+	}
+	return treeMap
 }
