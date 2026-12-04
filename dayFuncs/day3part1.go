@@ -2,14 +2,12 @@ package dayfuncs
 
 func CountTreeSquares(treeMap [][]rune) int {
 	treeSquares := 0
-	treeCount := 0
 	treeLocations := map[int]map[int]struct{}{}
 	rowTrees := make(map[int][]int)
 	for x, trees := range treeMap {
 		linePoints := make([]int, 0)
 		for y, tree := range trees {
 			if tree == '#' {
-				treeCount++
 				linePoints = append(linePoints, y)
 				rowTrees, ok := treeLocations[x]
 				if ok {
