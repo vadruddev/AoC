@@ -8,10 +8,10 @@ import (
 
 func BenchmarkTest(b *testing.B) {
 	b.StopTimer()
-	trees := readTreeMap("./inputs/robotProgram.txt")
+	trees := readTreeMap("./inputs/treesMap.txt")
 	b.StartTimer()
 
 	for b.Loop() {
-		dayfuncs.CountTreeSquares(trees)
+		dayfuncs.CountWeirdTreeSquares(trees)
 	}
 }

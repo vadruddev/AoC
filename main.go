@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	fmt.Println(dayfuncs.CountTreeSquares(readTreeMap("./inputs/treesMap.txt")))
+	fmt.Println(dayfuncs.CountWeirdTreeSquares(readTreeMap("./inputs/treesMap.txt")))
 }
 
 func readChars(path string) []rune {
