@@ -10,7 +10,7 @@ import (
 )
 
 func main() {
-	fmt.Println(dayfuncs.CountWeirdTreeSquares(readTreeMap("./inputs/treesMap.txt")))
+	fmt.Println(dayfuncs.CountFewestInstructions(readLines("./inputs/barcodes.txt")))
 }
 
 func readChars(path string) []rune {
@@ -20,6 +20,15 @@ func readChars(path string) []rune {
 	}
 
 	return []rune(strings.TrimSpace(string(bytes)))
+}
+
+func readLines(path string) []string {
+	bytes, err := os.ReadFile(path)
+	if err != nil {
+		log.Panicf("Failed to read file: %v", err)
+	}
+
+	return strings.Split(strings.TrimSpace((string(bytes))), "\n")
 }
 
 func readTreeMap(path string) [][]rune {
