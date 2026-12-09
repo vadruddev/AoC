@@ -3,48 +3,37 @@ package dayfuncs
 func CountFewestInstructions(barcodes []string) int {
 	totalInstructions := 0
 	for _, barcode := range barcodes {
-		totalInstructions += countBarcodeInstructionsV2(barcode)
+		totalInstructions = totalInstructions + countBarcodeInstructionsV2(barcode)
 	}
 	return totalInstructions
 }
 
 func countBarcodeInstructionsV2(barcode string) int {
-	letterLocations := make(map[rune]map[int]bool)
+	uniqueLetters := make(map[rune]struct{})
 	sequenceStart := 0
 	sequenceEnd := 0
 
 	for i, letter := range barcode {
 		// Only start once the first letter is hit, ?s before that dont matter
-		if len(letterLocations) == 0 {
-			if letter == '?' {
-				continue
+		if sequenceStart == 0 {
+			if letter != '?' {
+				sequenceStart = i
+				uniqueLetters[letter] = struct{}{}
 			}
-			sequenceStart = i
-			letterLocations[letter] = map[int]bool{0: true}
+			continue
 		}
-
-		sequenceLocation := i - sequenceStart
 
 		if letter == '?' {
 			continue
 		} else {
-			if previousLocations, ok := letterLocations[letter]; ok {
-				previousLocations[sequenceLocation] = true
-			} else {
-				letterLocations[letter] = map[int]bool{sequenceLocation: true}
-			}
 			sequenceEnd = i
 		}
-	}
-
-	if len(letterLocations) == 0 {
-		return 1
 	}
 
 	sequence := barcode[sequenceStart : sequenceEnd+1]
 
 	// the absolute minimum possible is the number of unique letters
-	absoluteMin := len(letterLocations)
+	absoluteMin := len(uniqueLetters)
 	// the worst case is the entire sequence
 	absoluteMax := len(sequence)
 

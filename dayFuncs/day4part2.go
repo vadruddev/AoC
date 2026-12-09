@@ -1,9 +1,6 @@
 package dayfuncs
 
-import "fmt"
-
 func CountLongBarcode(barcode string) int {
-	fmt.Println(barcode)
 	uniqueLetters := map[rune]struct{}{}
 	sequenceStart := 0
 	sequenceEnd := 0

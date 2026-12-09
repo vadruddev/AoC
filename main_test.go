@@ -8,10 +8,10 @@ import (
 
 func BenchmarkTest(b *testing.B) {
 	b.StopTimer()
-	trees := readTreeMap("./inputs/treesMap.txt")
+	trees := readBarcode("./inputs/barcodes.txt")
 	b.StartTimer()
 
 	for b.Loop() {
-		dayfuncs.CountWeirdTreeSquares(trees)
+		dayfuncs.CountLongBarcode(trees)
 	}
 }
