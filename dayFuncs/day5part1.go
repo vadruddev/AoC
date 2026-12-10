@@ -85,7 +85,7 @@ func convertToNumberBase(operand int, numberBase int) int {
 	runningQuotient := operand
 	for {
 		quotient, remainder := divideWithRemainder(runningQuotient, numberBase)
-		if quotient > numberBase {
+		if quotient >= numberBase {
 			digits = append(digits, remainder)
 			runningQuotient = quotient
 		} else {
