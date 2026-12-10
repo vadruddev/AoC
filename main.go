@@ -10,7 +10,16 @@ import (
 )
 
 func main() {
-	fmt.Println(dayfuncs.CountLongBarcode(readBarcode("./inputs/barcodes.txt")))
+	fmt.Println(dayfuncs.CountMicrowaveTimes(readButtons("./inputs/microwaveButtons.txt")))
+}
+
+func readButtons(path string) []string {
+	bytes, err := os.ReadFile(path)
+	if err != nil {
+		log.Panicf("Failed to read file: %v", err)
+	}
+
+	return strings.Split(string(bytes), " ")
 }
 
 func readChars(path string) []rune {
